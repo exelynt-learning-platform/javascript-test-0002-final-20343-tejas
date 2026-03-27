@@ -1,17 +1,17 @@
-const pattern_size = 5;
-for (let i = pattern_size - 1; i >= 0; i--) {
-  let row = "";
-  let num = 1;
-  for (let space = 0; space < pattern_size - i - 1; space++) {
-    row += " ";
+const rows = 5;
+const pattern = [[1, 4, 6, 4, 1], [1, 3, 3, 1], [1, 2, 1], [1, 1], [1]];
+for (let row = 0; row < rows; row++) {
+  let output = "";
+  for (let padding = 0; padding < row; padding++) {
+    output += " ";
   }
-  for (let j = 0; j <= i; j++) {
-    row += num;
 
-    if (j < i) {
-      row += " ";
+  for (let col = 0; col < pattern[row].length; col++) {
+    output += pattern[row][col];
+
+    if (col !== pattern[row].length - 1) {
+      output += " ";
     }
-    num = (num * (i - j)) / (j + 1);
   }
-  console.log(row);
+  console.log(output);
 }
